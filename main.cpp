@@ -7,9 +7,7 @@ extern "C" void swift_delta();
 
 int main() {
     strand_sort_extract_runs();
-    check_identity_matrix();
     floyd_cycle_find_duplicate();
-    count_components_union_find();
     ivory_harbor();
     eager_crescent();
     swift_delta();
