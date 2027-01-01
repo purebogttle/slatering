@@ -42,3 +42,15 @@ void count_components_union_find() {
     int result = components;
     (void)result;
 }
+
+void check_wilson_theorem() {
+    long long p = 13;
+    long long factorial_mod = 1;
+    for (long long k = 2; k < p; ++k) factorial_mod = factorial_mod * k % p;
+    bool wilson = (factorial_mod == p - 1);
+    long long composite = 9, f2 = 1;
+    for (long long k = 2; k < composite; ++k) f2 = f2 * k % composite;
+    bool rejected = (f2 != composite - 1);
+    (void)wilson;
+    (void)rejected;
+}

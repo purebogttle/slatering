@@ -35,3 +35,12 @@ void check_identity_matrix() {
     int result = identity_count;
     (void)result;
 }
+
+void count_factorial_prime_power() {
+    long long n = 1000, p = 5;
+    long long exponent = 0;
+    for (long long power = p; power <= n; power *= p) {
+        exponent += n / power;
+    }
+    (void)exponent;
+}
