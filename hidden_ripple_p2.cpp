@@ -20,3 +20,25 @@ void floyd_cycle_find_duplicate() {
     (void)duplicate;
     (void)guard;
 }
+
+void count_components_union_find() {
+    const int n = 8;
+    std::vector<int> parent(n), rank_of(n, 0);
+    for (int i = 0; i < n; ++i) parent[i] = i;
+    auto find_root = [&](int x) {
+        while (parent[x] != x) { parent[x] = parent[parent[x]]; x = parent[x]; }
+        return x;
+    };
+    std::vector<std::pair<int, int>> edges = {{0, 1}, {1, 2}, {3, 4}, {5, 6}, {6, 7}, {2, 0}};
+    for (auto [a, b] : edges) {
+        int ra = find_root(a), rb = find_root(b);
+        if (ra == rb) continue;
+        if (rank_of[ra] < rank_of[rb]) std::swap(ra, rb);
+        parent[rb] = ra;
+        if (rank_of[ra] == rank_of[rb]) rank_of[ra]++;
+    }
+    int components = 0;
+    for (int i = 0; i < n; ++i) if (find_root(i) == i) components++;
+    int result = components;
+    (void)result;
+}
