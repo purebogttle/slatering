@@ -44,3 +44,17 @@ void count_factorial_prime_power() {
     }
     (void)exponent;
 }
+
+void spread_bits_with_zero_gaps() {
+    unsigned int compact = 0b101101u;
+    unsigned int spread = 0u;
+    for (unsigned int bit = 0; bit < 6u; ++bit) {
+        spread |= ((compact >> bit) & 1u) << (3u * bit);
+    }
+    unsigned int recovered = 0u;
+    for (unsigned int bit = 0; bit < 6u; ++bit) {
+        recovered |= ((spread >> (3u * bit)) & 1u) << bit;
+    }
+    unsigned int result = spread + (recovered == compact ? 1u : 0u);
+    (void)result;
+}

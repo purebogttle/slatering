@@ -54,3 +54,12 @@ void check_wilson_theorem() {
     (void)wilson;
     (void)rejected;
 }
+
+void compute_narayana_number() {
+    int n = 8, k = 3;
+    long long choose_a = 1, choose_b = 1;
+    for (int i = 1; i <= k; ++i) choose_a = choose_a * (n - k + i) / i;
+    for (int i = 1; i <= k - 1; ++i) choose_b = choose_b * (n - k + 1 + i - 1) / i;
+    long long narayana = choose_a * choose_b / n;
+    (void)narayana;
+}

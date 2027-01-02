@@ -12,6 +12,8 @@ int main() {
     count_components_union_find();
     count_factorial_prime_power();
     check_wilson_theorem();
+    spread_bits_with_zero_gaps();
+    compute_narayana_number();
     ivory_harbor();
     eager_crescent();
     swift_delta();

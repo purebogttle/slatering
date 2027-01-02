@@ -10,5 +10,7 @@ void check_identity_matrix();
 void count_components_union_find();
 void count_factorial_prime_power();
 void check_wilson_theorem();
+void spread_bits_with_zero_gaps();
+void compute_narayana_number();
 
 #endif
